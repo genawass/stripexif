@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Does WhatsApp Remove EXIF Data? (The Real Answer) | stripexif.com</title>
+  <meta name="description" content="WhatsApp strips EXIF data in some cases but not all. Learn exactly when WhatsApp removes GPS metadata from photos and when it doesn't — and what to do about it." />
+  <link rel="canonical" href="https://stripexif.com/blog/does-whatsapp-remove-exif-data.html" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root { --bg: #0f1117; --surface: #1a1d27; --border: #2e3248; --accent: #6366f1; --text: #e2e8f0; --text-muted: #94a3b8; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: var(--bg); color: var(--text); line-height: 1.75; }
+    header { border-bottom: 1px solid var(--border); padding: 16px 24px; }
+    header a { color: var(--accent); text-decoration: none; font-weight: 600; font-size: 1.1rem; }
+    article { max-width: 720px; margin: 0 auto; padding: 48px 20px 80px; }
+    .meta { color: var(--text-muted); font-size: 0.88rem; margin-bottom: 32px; }
+    h1 { font-size: clamp(1.6rem, 3.5vw, 2.4rem); font-weight: 800; margin-bottom: 12px; line-height: 1.25; }
+    h2 { font-size: 1.4rem; font-weight: 700; margin: 40px 0 14px; }
+    h3 { font-size: 1.1rem; font-weight: 600; margin: 28px 0 10px; }
+    p { margin-bottom: 16px; color: var(--text); }
+    ul, ol { margin: 0 0 16px 24px; }
+    li { margin-bottom: 6px; }
+    strong { color: white; }
+    .callout { background: var(--surface); border-left: 3px solid var(--accent); padding: 16px 20px; border-radius: 0 8px 8px 0; margin: 24px 0; }
+    .callout p { margin: 0; }
+    .callout.warn { border-left-color: #f59e0b; }
+    .cta { background: var(--accent); color: white; display: inline-block; padding: 12px 28px; border-radius: 8px; text-decoration: none; font-weight: 700; margin: 24px 0; }
+    a { color: var(--accent); }
+    footer { border-top: 1px solid var(--border); text-align: center; padding: 24px; color: var(--text-muted); font-size: 0.85rem; }
+    footer a { color: inherit; }
+    table { width: 100%; border-collapse: collapse; margin: 24px 0; font-size: 0.92rem; }
+    th { background: var(--surface); color: var(--text-muted); text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--border); }
+    td { padding: 10px 14px; border-bottom: 1px solid var(--border); }
+    tr:last-child td { border-bottom: none; }
+    .verdict { display: inline-block; font-weight: 700; font-size: 0.85rem; padding: 3px 10px; border-radius: 4px; }
+    .yes { background: #14532d; color: #86efac; }
+    .no { background: #450a0a; color: #fca5a5; }
+    .partial { background: #451a03; color: #fdba74; }
+  </style>
+</head>
+<body>
+<header><a href="/">&#9889; stripexif.com</a></header>
+<article>
+  <div class="meta">Updated May 2026 &middot; 6 min read &middot; Privacy</div>
+  <h1>Does WhatsApp Remove EXIF Data? (The Real Answer)</h1>
+  <p>The short answer: <strong>sometimes</strong>. WhatsApp strips EXIF metadata — including GPS location — when you send photos the standard way. But there's an important exception that most people don't know about, and it can leave your location data fully exposed.</p>
+
+  <h2>How WhatsApp Handles Photos by Default</h2>
+  <p>When you send a photo through WhatsApp in the normal way — tapping the attachment icon, selecting a photo from your gallery, and sending it — WhatsApp compresses the image and strips most or all EXIF metadata in the process. This includes GPS coordinates, camera model, and timestamps.</p>
+  <p>This behavior holds for individual chats. The photo recipient receives a compressed copy with metadata removed.</p>
+
+  <div class="callout">
+    <p>✅ <strong>Standard photo send (individual chat):</strong> WhatsApp compresses and strips EXIF data. GPS location is removed.</p>
+  </div>
+
+  <h2>The Exception: "Send as Document" (Send as File)</h2>
+  <p>Here's where it gets dangerous. WhatsApp lets you send any file — including photos — by choosing <strong>"Document"</strong> instead of "Photo" when attaching. This bypasses WhatsApp's image processing pipeline entirely.</p>
+  <p>When you send a photo as a document (file), WhatsApp transmits the <strong>original unmodified file</strong> to the recipient. Every byte of EXIF data is preserved — including your full GPS coordinates, altitude, device model, and the exact timestamp.</p>
+
+  <div class="callout warn">
+    <p>⚠️ <strong>"Send as Document" / "Send as File":</strong> EXIF data is fully preserved. The recipient receives your original file with all metadata intact.</p>
+  </div>
+
+  <p>This is not a bug — it's an intentional feature that lets users share original-quality files. But most people don't realize they're choosing between stripped and unstripped metadata when they select the attachment type.</p>
+
+  <h2>What About WhatsApp Groups?</h2>
+  <p>Group behavior is less consistent than individual chats. In most cases, WhatsApp still compresses photos sent to groups. However, user reports and security researchers have documented cases where metadata is partially or fully preserved in group sends, particularly in older versions of WhatsApp or on certain platforms.</p>
+  <p>The safest position: don't rely on WhatsApp groups to strip your metadata.</p>
+
+  <h2>WhatsApp Web and Desktop</h2>
+  <p>WhatsApp Web and the desktop app add another layer of uncertainty. Files dragged and dropped from a desktop — especially when the recipient views them on desktop — may arrive with metadata intact, depending on the file type and how the transfer is handled. Document sends are always unstripped.</p>
+
+  <h2>Summary Table</h2>
+  <table>
+    <thead><tr><th>Scenario</th><th>EXIF Stripped?</th><th>GPS Safe?</th></tr></thead>
+    <tbody>
+      <tr><td>Send photo normally (individual chat)</td><td><span class="verdict yes">Usually yes</span></td><td>Usually</td></tr>
+      <tr><td>Send photo to group</td><td><span class="verdict partial">Sometimes</span></td><td>Uncertain</td></tr>
+      <tr><td>Send as Document / File</td><td><span class="verdict no">No</span></td><td>No — full EXIF preserved</td></tr>
+      <tr><td>WhatsApp Web / Desktop send</td><td><span class="verdict partial">Varies</span></td><td>Uncertain</td></tr>
+      <tr><td>Forwarded media</td><td><span class="verdict partial">Varies</span></td><td>Uncertain</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Can the Recipient Extract Your Location?</h2>
+  <p>Yes — trivially, if you send a photo with metadata intact. Anyone who receives a photo with EXIF data can open it in any EXIF viewer (free tools, browser extensions, or a simple right-click on Windows) and see your GPS coordinates on a map. No technical skills required.</p>
+  <p>On Windows: right-click the photo → Properties → Details → scroll to GPS section.<br/>
+  On Mac: open in Preview → Tools → Show Inspector → GPS tab.<br/>
+  Online: upload to any EXIF viewer and coordinates appear immediately.</p>
+
+  <h2>The Safe Approach</h2>
+  <p>If you're sharing photos that contain location data you'd rather not expose — photos taken at home, at work, or anywhere you frequent — the only reliable approach is to strip the metadata before sending, regardless of the platform.</p>
+  <a href="/" class="cta">Strip EXIF Before Sending — Free →</a>
+  <p><a href="/">stripexif.com</a> removes all metadata from photos in your browser. GPS coordinates, device info, timestamps — all gone. Your original photos are never modified or uploaded. Download the clean copy and send that instead.</p>
+  <p>This works regardless of whether you send via WhatsApp, email, Telegram, AirDrop, or any other method — because the metadata is removed from the file itself.</p>
+
+  <h2>Does Signal Remove EXIF Data?</h2>
+  <p>Signal, the privacy-focused messaging app, strips EXIF metadata from photos sent in standard sends — similar to WhatsApp. Like WhatsApp, sending as a file preserves original metadata. Signal's privacy posture is generally stronger than WhatsApp, but the same file-send caveat applies.</p>
+
+  <h2>Does Telegram Remove EXIF Data?</h2>
+  <p>Telegram does <strong>not</strong> strip EXIF data by default. Photos sent in Telegram chats (when sent as photos) may be compressed, but metadata handling is inconsistent. Photos sent as files always preserve full EXIF data. If you use Telegram, assume your metadata is not stripped and strip it yourself first.</p>
+
+  <h2>Summary</h2>
+  <ul>
+    <li>WhatsApp strips EXIF data in standard individual photo sends — but not reliably in all cases</li>
+    <li>"Send as Document" sends the original file with full EXIF data intact, including GPS</li>
+    <li>Group sends are inconsistent — don't rely on them to strip metadata</li>
+    <li>The only reliable protection: strip EXIF from the file before sending, on any platform</li>
+    <li><a href="/">stripexif.com</a> removes all metadata in your browser — free, instant, no upload required</li>
+  </ul>
+
+  <div class="callout">
+    <p>Also read: <a href="/blog/exif-data-privacy-risks.html">EXIF Data Privacy Risks: What Your Photos Reveal About You</a> and <a href="/blog/how-to-remove-gps-from-photos.html">How to Remove GPS Location from Photos (5 Methods)</a>.</p>
+  </div>
+</article>
+<footer>
+  <p><a href="/">&#9889; stripexif.com</a> &mdash; Free EXIF remover &middot; <a href="/blog/what-is-exif-data.html">What is EXIF?</a> &middot; <a href="/blog/exif-data-privacy-risks.html">Privacy Risks</a> &middot; <a href="/blog/how-to-remove-gps-from-photos.html">Remove GPS from Photos</a></p>
+</footer>
+</body>
+</html>

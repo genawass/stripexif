@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>What is EXIF Data? Everything You Need to Know | EXIFcleaner</title>
+  <meta name="description" content="EXIF data is hidden information embedded in every photo you take. Learn what it contains, why it matters for your privacy, and how to remove it." />
+  <link rel="canonical" href="https://stripexif.com/blog/what-is-exif-data.html" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root { --bg: #0f1117; --surface: #1a1d27; --border: #2e3248; --accent: #6366f1; --text: #e2e8f0; --text-muted: #94a3b8; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: var(--bg); color: var(--text); line-height: 1.75; }
+    header { border-bottom: 1px solid var(--border); padding: 16px 24px; }
+    header a { color: var(--accent); text-decoration: none; font-weight: 600; font-size: 1.1rem; }
+    article { max-width: 720px; margin: 0 auto; padding: 48px 20px 80px; }
+    .meta { color: var(--text-muted); font-size: 0.88rem; margin-bottom: 32px; }
+    h1 { font-size: clamp(1.6rem, 3.5vw, 2.4rem); font-weight: 800; margin-bottom: 12px; line-height: 1.25; }
+    h2 { font-size: 1.4rem; font-weight: 700; margin: 40px 0 14px; }
+    h3 { font-size: 1.1rem; font-weight: 600; margin: 28px 0 10px; }
+    p { margin-bottom: 16px; color: var(--text); }
+    ul, ol { margin: 0 0 16px 24px; }
+    li { margin-bottom: 6px; }
+    strong { color: white; }
+    .callout { background: var(--surface); border-left: 3px solid var(--accent); padding: 16px 20px; border-radius: 0 8px 8px 0; margin: 24px 0; }
+    .callout p { margin: 0; }
+    .cta { background: var(--accent); color: white; display: inline-block; padding: 12px 28px; border-radius: 8px; text-decoration: none; font-weight: 700; margin: 24px 0; }
+    footer { border-top: 1px solid var(--border); text-align: center; padding: 24px; color: var(--text-muted); font-size: 0.85rem; }
+  </style>
+</head>
+<body>
+<header><a href="/">⚡ EXIFcleaner</a></header>
+<article>
+  <p class="meta">Privacy Guide · 5 min read · Updated May 2026</p>
+  <h1>What is EXIF Data? Everything Hidden Inside Your Photos</h1>
+  <p>Every photo you take with your smartphone or camera contains a secret. Tucked invisibly into the image file is a detailed record of <strong>when, where, and how</strong> the photo was taken. This hidden information is called <strong>EXIF data</strong> — and most people have no idea it exists.</p>
+
+  <h2>What Does EXIF Stand For?</h2>
+  <p>EXIF stands for <strong>Exchangeable Image File Format</strong>. It's a standard created in 1995 to help cameras automatically record technical details about each photo. Today, every modern smartphone and digital camera embeds EXIF data in JPEG, PNG, TIFF, and RAW image files by default.</p>
+
+  <h2>What Information Does EXIF Data Contain?</h2>
+  <p>The amount of data hidden in a single photo can be surprising. Here's what's typically stored:</p>
+  <ul>
+    <li><strong>GPS coordinates</strong> — your exact latitude and longitude at the time the photo was taken</li>
+    <li><strong>Date and time</strong> — precise timestamp down to the second</li>
+    <li><strong>Camera make and model</strong> — e.g., Apple iPhone 15 Pro, Sony A7IV</li>
+    <li><strong>Lens information</strong> — focal length, aperture, shutter speed, ISO</li>
+    <li><strong>Software</strong> — the app or editing software used to process the image</li>
+    <li><strong>Altitude</strong> — how high above sea level the photo was taken</li>
+    <li><strong>Flash settings</strong> — whether flash fired</li>
+    <li><strong>Copyright and artist name</strong> — if set in camera settings</li>
+    <li><strong>Color space and white balance</strong></li>
+  </ul>
+
+  <div class="callout">
+    <p>💡 <strong>Real example:</strong> A photo taken at your home with an iPhone and shared on Instagram contains your home's GPS coordinates, the exact time you took it, your phone model, and which version of iOS you're running — all invisible in the image itself.</p>
+  </div>
+
+  <h2>Why Does EXIF Data Matter for Your Privacy?</h2>
+  <p>EXIF data is harmless in isolation — but when you share photos publicly or even privately online, anyone who receives them can extract this data using free tools in seconds.</p>
+  <p>This creates real privacy risks:</p>
+  <ul>
+    <li><strong>Stalking and location tracking</strong> — GPS coordinates in photos you post can reveal your home, workplace, or daily routine</li>
+    <li><strong>Doxxing</strong> — metadata can confirm a person's identity, location, and device</li>
+    <li><strong>Journalistic risk</strong> — photos taken by whistleblowers or journalists can expose their location</li>
+    <li><strong>Corporate espionage</strong> — leaked product photos can reveal where a company's offices are</li>
+  </ul>
+
+  <h2>Do Social Media Platforms Strip EXIF Data?</h2>
+  <p>Most major platforms do remove EXIF data when you upload photos — but not all, and not always reliably. Here's a quick breakdown:</p>
+  <ul>
+    <li><strong>Instagram, Facebook, Twitter/X</strong> — strip most EXIF data on upload</li>
+    <li><strong>WhatsApp</strong> — strips EXIF when sending to individuals, but not always in groups</li>
+    <li><strong>Email attachments</strong> — EXIF data is fully preserved</li>
+    <li><strong>Direct file sharing (AirDrop, Dropbox, Google Drive)</strong> — EXIF data is fully preserved</li>
+    <li><strong>Forums and image boards</strong> — varies; many preserve full metadata</li>
+  </ul>
+
+  <div class="callout">
+    <p>⚠️ <strong>Don't rely on platforms</strong> to protect your privacy. Strip metadata yourself before sharing, especially for sensitive images.</p>
+  </div>
+
+  <h2>How to View EXIF Data in a Photo</h2>
+  <p>You can check the metadata in any photo right now:</p>
+  <ul>
+    <li><strong>Mac:</strong> Open in Preview → Tools → Show Inspector → Exif tab</li>
+    <li><strong>Windows:</strong> Right-click → Properties → Details tab</li>
+    <li><strong>Online:</strong> Use any EXIF viewer tool and upload a sample photo</li>
+  </ul>
+
+  <h2>How to Remove EXIF Data From Photos</h2>
+  <p>The easiest and most private way to strip EXIF metadata is to use a browser-based tool — no upload, no third-party server access, no risk.</p>
+  <a href="/" class="cta">⚡ Remove EXIF Data Now — Free</a>
+  <p>Our tool processes everything in your browser. Your photos never leave your device. Just drag, drop, and download your clean image in seconds.</p>
+
+  <h2>Summary</h2>
+  <ul>
+    <li>EXIF data is hidden metadata embedded in every photo</li>
+    <li>It can contain your GPS location, device info, timestamps, and more</li>
+    <li>Sharing photos with EXIF data exposes your privacy</li>
+    <li>Platforms don't reliably strip it for you</li>
+    <li>Remove it yourself before sharing sensitive images</li>
+  </ul>
+</article>
+<footer>
+  <p><a href="/" style="color:inherit">⚡ EXIFcleaner</a> — Free EXIF remover · <a href="how-to-remove-gps-from-photos.html" style="color:inherit">Remove GPS from photos</a></p>
+</footer>
+</body>
+</html>
